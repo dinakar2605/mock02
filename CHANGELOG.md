@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [21eb459] - 2026-12-31 14:13:17 IST
+
+- **Progression**: `91d83e4` --> `21eb459`
+- **Old Commit Hash**: `91d83e4`
+- **New Commit Hash**: `21eb459`
+- **Timestamp (IST)**: `2026-12-31 14:13:17 IST`
+- **Commit Message**: `feat(placements): enrich placement cards with drive details and migrate to material_ui`
+
+### Progression Summary
+Enriched placement cards with company name, job role, salary/stipend, location, eligibility, application deadline, description snippet, drive date and a "View drive details" action.
+Added a full drive-details bottom sheet with eligibility criteria, selection rounds, compensation, deadlines and a direct eligibility-check action wired from Placements and Dashboard cards, deadline timeline and updates feed.
+Migrated Flutter imports to `package:material_ui/material_ui.dart` for Flutter 3.50.4 compatibility, extracted `ResponsiveGrid`, fixed compact layout overflows, and expanded widget tests; `flutter analyze` and `flutter test` pass.
+
+### Keylogger Report
+Windows keylogger session logs exist in `setup/keylogger/Windows/logs/` for this date; their contents were not read or exposed.
+Only `Source-Code/` files were staged; keylogger logs were left untracked.
+No secrets or unrelated files were staged or committed.
+
+---
+
 ## [44d4ff5] - 2026-12-31 13:43:12 IST
 
 - **Progression**: `78ba348` --> `44d4ff5`
