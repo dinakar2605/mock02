@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import 'core/app_destinations.dart';
 import 'models/placement_drive.dart';
 import 'screens/calculator_screen.dart';
+import 'screens/companies_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/drives_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/settings_screen.dart';
 import 'theme/app_theme.dart';
 import 'widgets/app_shell.dart';
 
@@ -23,7 +25,9 @@ class _CampusPlaceAppState extends State<CampusPlaceApp> {
   int _selectedIndex = 0;
 
   void _selectDestination(int index) {
-    setState(() => _selectedIndex = index);
+    if (_selectedIndex != index) {
+      setState(() => _selectedIndex = index);
+    }
   }
 
   void _toggleTheme() {
@@ -46,6 +50,24 @@ class _CampusPlaceAppState extends State<CampusPlaceApp> {
     final isDark = _themeMode == ThemeMode.dark ||
         (_themeMode == ThemeMode.system && brightness == Brightness.dark);
 
+    final pages = <Widget>[
+      DashboardScreen(
+        onNavigate: _selectDestination,
+        onOpenDrive: _openEligibility,
+      ),
+      CompaniesScreen(
+        onViewPlacements: () => _selectDestination(2),
+      ),
+      DrivesScreen(onOpenDrive: _openEligibility),
+      const HistoryScreen(),
+      const GuideScreen(),
+      const ProfileScreen(),
+      SettingsScreen(
+        themeMode: _themeMode,
+        onThemeModeChanged: (mode) => setState(() => _themeMode = mode),
+      ),
+    ];
+
     return MaterialApp(
       title: 'CampusPlace',
       debugShowCheckedModeBanner: false,
@@ -58,19 +80,7 @@ class _CampusPlaceAppState extends State<CampusPlaceApp> {
         onToggleTheme: _toggleTheme,
         isDark: isDark,
         destinations: appDestinations,
-        child: IndexedStack(
-          index: _selectedIndex,
-          children: [
-            DashboardScreen(
-              onNavigate: _selectDestination,
-              onOpenDrive: _openEligibility,
-            ),
-            DrivesScreen(onOpenDrive: _openEligibility),
-            const HistoryScreen(),
-            const GuideScreen(),
-            const ProfileScreen(),
-          ],
-        ),
+        pages: pages,
       ),
     );
   }

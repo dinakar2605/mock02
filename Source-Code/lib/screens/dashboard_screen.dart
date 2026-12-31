@@ -46,9 +46,9 @@ class DashboardScreen extends StatelessWidget {
         CampusHeroCard(
           name: profile.name.split(' ').first,
           programme:
-              '${profile.programme} · ${profile.degreeLevel.name.toUpperCase()}',
+              '${profile.programme} Â· ${profile.degreeLevel.name.toUpperCase()}',
           completeness: profile.completeness,
-          onAction: () => onNavigate(1),
+          onAction: () => onNavigate(2),
         ),
         const SizedBox(height: AppSpacing.xxl),
         SectionHeader(
@@ -64,28 +64,28 @@ class DashboardScreen extends StatelessWidget {
               label: 'Applications',
               icon: AppIcons.applications,
               tone: StatusTone.info,
-              onTap: () => onNavigate(2),
+              onTap: () => onNavigate(3),
             ),
             StatTile(
               value: '${interviews.length}',
               label: 'Interviews scheduled',
               icon: AppIcons.calendar,
               tone: StatusTone.warning,
-              onTap: () => onNavigate(2),
+              onTap: () => onNavigate(3),
             ),
             StatTile(
               value: '${applications.where((a) => a.status == ApplicationStatus.shortlisted).length}',
               label: 'Shortlisted',
               icon: AppIcons.checkFilled,
               tone: StatusTone.success,
-              onTap: () => onNavigate(2),
+              onTap: () => onNavigate(3),
             ),
             StatTile(
               value: '${eligibleDrives.length}',
               label: 'Eligible drives',
               icon: AppIcons.drives,
               tone: StatusTone.info,
-              onTap: () => onNavigate(1),
+              onTap: () => onNavigate(2),
             ),
           ],
         ),
@@ -96,9 +96,9 @@ class DashboardScreen extends StatelessWidget {
             children: [
               SectionHeader(
                 title: 'Upcoming placement drives',
-                subtitle: 'Sorted by application deadline · all degree streams',
+                subtitle: 'Sorted by application deadline Â· all degree streams',
                 actionLabel: 'View all',
-                onAction: () => onNavigate(1),
+                onAction: () => onNavigate(2),
               ),
               LayoutBuilder(
                 builder: (context, constraints) {
@@ -136,7 +136,7 @@ class DashboardScreen extends StatelessWidget {
                   for (final interview in interviews)
                     InterviewScheduleCard(
                       interview: interview,
-                      onPrepare: () => onNavigate(3),
+                      onPrepare: () => onNavigate(4),
                     ),
                 ],
               ),
@@ -170,11 +170,11 @@ class DashboardScreen extends StatelessWidget {
           title: 'Application status',
           subtitle: 'Where you stand across every drive',
           actionLabel: 'Open tracker',
-          onAction: () => onNavigate(2),
+          onAction: () => onNavigate(3),
         ),
         ApplicationStatusOverview(
           applications: applications,
-          onViewAll: () => onNavigate(2),
+          onViewAll: () => onNavigate(3),
         ),
         const SizedBox(height: AppSpacing.xxl),
         SectionHeader(
@@ -186,7 +186,7 @@ class DashboardScreen extends StatelessWidget {
           maxColumns: 2,
           children: [
             AppCard(
-              onTap: () => onNavigate(3),
+              onTap: () => onNavigate(4),
               child: Row(
                 children: [
                   _QuickIcon(
@@ -214,7 +214,7 @@ class DashboardScreen extends StatelessWidget {
               ),
             ),
             AppCard(
-              onTap: () => onNavigate(4),
+              onTap: () => onNavigate(5),
               child: Row(
                 children: [
                   _QuickIcon(
@@ -231,7 +231,7 @@ class DashboardScreen extends StatelessWidget {
                             style: theme.textTheme.titleMedium),
                         const SizedBox(height: AppSpacing.xxs),
                         Text(
-                          '${profile.completeness}% complete · ${profile.skills.length} skills listed',
+                          '${profile.completeness}% complete Â· ${profile.skills.length} skills listed',
                           style: theme.textTheme.bodySmall,
                         ),
                       ],
@@ -246,7 +246,7 @@ class DashboardScreen extends StatelessWidget {
         const SizedBox(height: AppSpacing.xxl),
         SectionHeader(
           title: 'All-degree coverage',
-          subtitle: 'Engineering · Arts · Science · Commerce · Management · UG & PG',
+          subtitle: 'Engineering Â· Arts Â· Science Â· Commerce Â· Management Â· UG & PG',
         ),
         Wrap(
           spacing: AppSpacing.xs,

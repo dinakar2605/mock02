@@ -13,6 +13,8 @@ abstract final class AppIcons {
   static const IconData prepSelected = Icons.menu_book_rounded;
   static const IconData profile = Icons.person_outline_rounded;
   static const IconData profileSelected = Icons.person_rounded;
+  static const IconData settings = Icons.settings_outlined;
+  static const IconData settingsSelected = Icons.settings_rounded;
   static const IconData eligibility = Icons.fact_check_outlined;
   static const IconData eligibilitySelected = Icons.fact_check_rounded;
 
@@ -40,6 +42,8 @@ abstract final class AppIcons {
   static const IconData people = Icons.groups_outlined;
   static const IconData shield = Icons.verified_user_outlined;
   static const IconData lightbulb = Icons.lightbulb_outline_rounded;
+  static const IconData business = Icons.business_outlined;
+  static const IconData businessSelected = Icons.business_rounded;
   static const IconData briefcase = Icons.business_outlined;
   static const IconData trend = Icons.trending_up_rounded;
   static const IconData warning = Icons.info_outline_rounded;

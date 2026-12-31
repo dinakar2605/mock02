@@ -1,4 +1,5 @@
 import '../models/application_record.dart';
+import '../models/company.dart';
 import '../models/interview_schedule.dart';
 import '../models/placement_drive.dart';
 import '../models/placement_update.dart';
@@ -126,6 +127,65 @@ abstract final class DemoData {
     list.sort((a, b) => a.deadlineDate.compareTo(b.deadlineDate));
     return list;
   }
+
+  static List<Company> get companies => [
+        Company(
+          id: 'c1',
+          name: 'Northstar Digital',
+          sector: 'Product Engineering',
+          description:
+              'Builds accessible cross-platform campus and learning products.',
+          locations: ['Bengaluru', 'Hybrid'],
+          hiringStreams: ['Engineering', 'Science', 'Computer Applications'],
+          openRoles: 3,
+          driveIds: ['d1'],
+        ),
+        Company(
+          id: 'c2',
+          name: 'Veritas Analytics',
+          sector: 'Data & Consulting',
+          description:
+              'Turns complex datasets into practical insights for public and private teams.',
+          locations: ['Hyderabad', 'Pune'],
+          hiringStreams: ['Science', 'Commerce', 'Engineering'],
+          openRoles: 2,
+          driveIds: ['d2'],
+        ),
+        Company(
+          id: 'c3',
+          name: 'Civic Story Studio',
+          sector: 'Media & Community',
+          description:
+              'Creates research-led stories and outreach campaigns for social impact.',
+          locations: ['Remote'],
+          hiringStreams: ['Arts', 'Education', 'Other UG / PG'],
+          openRoles: 2,
+          driveIds: ['d3'],
+        ),
+        Company(
+          id: 'c4',
+          name: 'Helix BioLabs',
+          sector: 'Life Sciences',
+          description:
+              'Quality-focused laboratory and documentation services for healthcare.',
+          locations: ['Pune'],
+          hiringStreams: ['Science', 'Pharmacy'],
+          openRoles: 2,
+          driveIds: ['d4'],
+        ),
+        Company(
+          id: 'c5',
+          name: 'Meridian Education Trust',
+          sector: 'Education & Skills',
+          description:
+              'Runs inclusive learning and placement-readiness programmes for campuses.',
+          locations: ['Chennai', 'Remote'],
+          hiringStreams: ['Education', 'Arts', 'Management'],
+          openRoles: 1,
+          driveIds: [],
+          isHiring: false,
+        ),
+      ];
 
   static const List<ApplicationRecord> applications = [
     ApplicationRecord(

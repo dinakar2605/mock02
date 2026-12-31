@@ -18,7 +18,10 @@ class AppDestination {
   final String? subtitle;
 }
 
-/// Five primary CampusPlace destinations (Material 3 recommended range).
+/// Seven CampusPlace destinations.
+/// Compact navigation shows the first five in the bottom bar and exposes
+/// Profile (5) and Settings (6) as AppBar actions; wider layouts show all
+/// seven in a NavigationRail.
 const List<AppDestination> appDestinations = [
   AppDestination(
     label: 'Home',
@@ -28,11 +31,18 @@ const List<AppDestination> appDestinations = [
     subtitle: 'Your placement overview',
   ),
   AppDestination(
-    label: 'Drives',
+    label: 'Companies',
+    icon: AppIcons.business,
+    selectedIcon: AppIcons.businessSelected,
+    title: 'Companies',
+    subtitle: 'Hiring organisations across every degree stream',
+  ),
+  AppDestination(
+    label: 'Placements',
     icon: AppIcons.drives,
     selectedIcon: AppIcons.drivesSelected,
     title: 'Placement Drives',
-    subtitle: 'Opportunities across all degree streams',
+    subtitle: 'Opportunities across all degree programmes',
   ),
   AppDestination(
     label: 'Applications',
@@ -55,4 +65,16 @@ const List<AppDestination> appDestinations = [
     title: 'Student Profile',
     subtitle: 'Academic details and preferences',
   ),
+  AppDestination(
+    label: 'Settings',
+    icon: AppIcons.settings,
+    selectedIcon: AppIcons.settingsSelected,
+    title: 'Settings',
+    subtitle: 'Appearance, notifications and app information',
+  ),
 ];
+
+/// Number of primary destinations shown in the compact bottom bar.
+const int primaryDestinationCount = 5;
+const int profileDestinationIndex = 5;
+const int settingsDestinationIndex = 6;
