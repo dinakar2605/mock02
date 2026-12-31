@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [eac3760] - 2026-12-31 14:23:42 IST
+
+- **Progression**: `d532e43` --> `eac3760`
+- **Old Commit Hash**: `d532e43`
+- **New Commit Hash**: `eac3760`
+- **Timestamp (IST)**: `2026-12-31 14:23:42 IST`
+- **Commit Message**: `feat(applications): add tracking, recruitment rounds, interview schedules, prep resources and saved opportunities screens`
+
+### Progression Summary
+Added dedicated screens for application tracking (status filters, stage progress and workspace links), recruitment rounds (stage-by-stage pipelines with progress and round tips), interview schedules (next-interview banner, mode filters and interview-day checklist), preparation resources (curated offline library plus interactive readiness checklist) and saved opportunities (bookmarked drives with deadline reminders and eligibility filter).
+Introduced a smooth animated ApplicationsHub workspace switcher wired into the seven-destination shell, shared bookmark state across Dashboard, Placements and drive-details sheet, and new `RecruitmentRound` and `PrepResource` models plus demo data.
+Expanded widget tests to cover all new application workspaces and preparation library; `flutter analyze` reports no issues and all 5 widget tests pass.
+
+### Keylogger Report
+Windows keylogger session logs exist in `setup/keylogger/Windows/logs/` for this date; their contents were not read or exposed.
+Only `Source-Code/` files were staged; keylogger logs were left untracked.
+No secrets or unrelated files were staged or committed.
+
+---
+
 ## [21eb459] - 2026-12-31 14:13:17 IST
 
 - **Progression**: `91d83e4` --> `21eb459`
