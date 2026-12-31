@@ -2,14 +2,14 @@
 
 > **Chest No:** `<Chest Number>`  
 > **Platform:** Android (Flutter)  
-> **Latest Release:** `v1.0.0` — `apk/<AppName>.apk`  
+> **Latest Release:** `v1.0.0` â€” `apk/<AppName>.apk`  
 > **Status:** `<Completed / Prototype / In Progress>`
 
 ---
 
 ## Description
 
-<!-- Write a clear, engaging 6–8 line description covering:
+<!-- Write a clear, engaging 6â€“8 line description covering:
   1. What the app is and the real-world problem it solves.
   2. Who the target users are.
   3. Core workflows (what a user can actually do end-to-end).
@@ -30,7 +30,7 @@
 
 ## Outcome
 
-<!-- Summarize the concrete results achieved by this application in 3–5 lines or bullets. -->
+<!-- Summarize the concrete results achieved by this application in 3â€“5 lines or bullets. -->
 
 - **User Impact:** `<How the app simplifies, speeds up, or improves the target task.>`
 - **Functional Deliverable:** `<Fully working Flutter prototype with X screens, local persistence, and release APK.>`
@@ -54,12 +54,12 @@
 
 ## Key Features
 
-- **<Feature 1 Name>:** `<1–2 line explanation of what it does and why it matters.>`
-- **<Feature 2 Name>:** `<1–2 line explanation.>`
-- **<Feature 3 Name>:** `<1–2 line explanation.>`
-- **<Feature 4 Name>:** `<1–2 line explanation.>`
-- **<Feature 5 Name>:** `<1–2 line explanation.>`
-- **<Feature 6 Name>:** `<1–2 line explanation.>`
+- **<Feature 1 Name>:** `<1â€“2 line explanation of what it does and why it matters.>`
+- **<Feature 2 Name>:** `<1â€“2 line explanation.>`
+- **<Feature 3 Name>:** `<1â€“2 line explanation.>`
+- **<Feature 4 Name>:** `<1â€“2 line explanation.>`
+- **<Feature 5 Name>:** `<1â€“2 line explanation.>`
+- **<Feature 6 Name>:** `<1â€“2 line explanation.>`
 
 ---
 
@@ -76,7 +76,7 @@
 ## App Icon (Optional)
 
 To set a custom Android app icon:
-1. Upload a square PNG image to `assets/icon.png` (recommended `1024×1024`).
+1. Upload a square PNG image to `assets/icon.png` (recommended `1024Ã—1024`).
 2. Run inside `Source-Code/`:
    ```bash
    flutter pub get
@@ -84,7 +84,7 @@ To set a custom Android app icon:
    ```
 3. Rebuild the app/APK.
 
-> **No image?** Just leave it — if `assets/icon.png` isn't added, the default Flutter icon stays as-is and nothing breaks.
+> **No image?** Just leave it â€” if `assets/icon.png` isn't added, the default Flutter icon stays as-is and nothing breaks.
 
 ---
 
@@ -92,7 +92,7 @@ To set a custom Android app icon:
 
 - **Version:** `v1.0.0`
 - **Build Command:** `flutter build apk --release`
-- **APK File:** [`apk/`](apk/) → `apk/<AppName>.apk`
+- **APK File:** [`apk/`](apk/) â†’ `apk/<AppName>.apk`
 - **Changelog Entry:** See the top section of [CHANGELOG.md](CHANGELOG.md) for the latest release notes and commit progression.
 
 ---
@@ -101,14 +101,14 @@ To set a custom Android app icon:
 
 ```text
 .
-├── Source-Code/        # Flutter application (lib/, android/, web/, test/, pubspec.yaml)
-├── apk/                # Compiled release APK build output
-├── assets/
-│   └── screenshots/    # App screenshots embedded in README & documentation
-├── .agents/            # Commit progression changelog builder skill
-├── setup/              # Setup scripts (setup.ps1, setup.sh) & workflow instructions
-├── CHANGELOG.md        # Two-commit progression log & release history
-└── README.md           # Project overview & latest release documentation
+â”œâ”€â”€ Source-Code/        # Flutter application (lib/, android/, web/, test/, pubspec.yaml)
+â”œâ”€â”€ apk/                # Compiled release APK build output
+â”œâ”€â”€ assets/
+â”‚   â””â”€â”€ screenshots/    # App screenshots embedded in README & documentation
+â”œâ”€â”€ .agents/            # Commit progression changelog builder skill
+â”œâ”€â”€ setup/              # Setup scripts (setup.ps1, setup.sh) & workflow instructions
+â”œâ”€â”€ CHANGELOG.md        # Two-commit progression log & release history
+â””â”€â”€ README.md           # Project overview & latest release documentation
 ```
 
 ---
