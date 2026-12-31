@@ -1,13 +1,27 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:rainwater_calculator/app.dart';
 
 void main() {
-  testWidgets('App shell renders navigation', (tester) async {
-    await tester.pumpWidget(const RainWaterApp());
-    expect(find.text('RainWater'), findsOneWidget);
-    expect(find.text('Calculate'), findsOneWidget);
-    expect(find.text('History'), findsOneWidget);
-    expect(find.text('Guide'), findsOneWidget);
+  testWidgets('CampusPlace shell renders navigation and dashboard', (tester) async {
+    await tester.pumpWidget(const CampusPlaceApp());
+
+    expect(find.text('CampusPlace'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Drives'), findsOneWidget);
+    expect(find.text('Applications'), findsOneWidget);
+    expect(find.text('Prep'), findsOneWidget);
+    expect(find.text('Profile'), findsOneWidget);
+    expect(find.text('Recommended for you'), findsOneWidget);
+  });
+
+  testWidgets('Navigation switches screens', (tester) async {
+    await tester.pumpWidget(const CampusPlaceApp());
+
+    await tester.tap(find.text('Drives').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Find your next opportunity'), findsOneWidget);
   });
 }

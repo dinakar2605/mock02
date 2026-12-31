@@ -1,47 +1,74 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
+import 'core/app_destinations.dart';
+import 'models/placement_drive.dart';
 import 'screens/calculator_screen.dart';
 import 'screens/dashboard_screen.dart';
+import 'screens/drives_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
+import 'screens/profile_screen.dart';
 import 'theme/app_theme.dart';
+import 'widgets/app_shell.dart';
 
-class RainWaterApp extends StatefulWidget {
-  const RainWaterApp({super.key});
+class CampusPlaceApp extends StatefulWidget {
+  const CampusPlaceApp({super.key});
 
   @override
-  State<RainWaterApp> createState() => _RainWaterAppState();
+  State<CampusPlaceApp> createState() => _CampusPlaceAppState();
 }
 
-class _RainWaterAppState extends State<RainWaterApp> {
-  final ThemeMode _themeMode = ThemeMode.system;
+class _CampusPlaceAppState extends State<CampusPlaceApp> {
+  ThemeMode _themeMode = ThemeMode.system;
   int _selectedIndex = 0;
+
+  void _selectDestination(int index) {
+    setState(() => _selectedIndex = index);
+  }
+
+  void _toggleTheme() {
+    setState(() {
+      _themeMode = _themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+    });
+  }
+
+  void _openEligibility(PlacementDrive drive) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => CalculatorScreen(initialDrive: drive),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final destinations = <Widget>[
-      DashboardScreen(onCalculate: () => setState(() => _selectedIndex = 1)),
-      const CalculatorScreen(),
-      const HistoryScreen(),
-      const GuideScreen(),
-    ];
+    final brightness = MediaQuery.platformBrightnessOf(context);
+    final isDark = _themeMode == ThemeMode.dark ||
+        (_themeMode == ThemeMode.system && brightness == Brightness.dark);
 
     return MaterialApp(
-      title: 'RainWater Calculator',
+      title: 'CampusPlace',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
-      home: Scaffold(
-        body: IndexedStack(index: _selectedIndex, children: destinations),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _selectedIndex,
-          onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-          destinations: const [
-            NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-            NavigationDestination(icon: Icon(Icons.calculate_outlined), selectedIcon: Icon(Icons.calculate), label: 'Calculate'),
-            NavigationDestination(icon: Icon(Icons.history_outlined), selectedIcon: Icon(Icons.history), label: 'History'),
-            NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: 'Guide'),
+      home: AppShell(
+        selectedIndex: _selectedIndex,
+        onDestinationSelected: _selectDestination,
+        onToggleTheme: _toggleTheme,
+        isDark: isDark,
+        destinations: appDestinations,
+        child: IndexedStack(
+          index: _selectedIndex,
+          children: [
+            DashboardScreen(
+              onNavigate: _selectDestination,
+              onOpenDrive: _openEligibility,
+            ),
+            DrivesScreen(onOpenDrive: _openEligibility),
+            const HistoryScreen(),
+            const GuideScreen(),
+            const ProfileScreen(),
           ],
         ),
       ),
