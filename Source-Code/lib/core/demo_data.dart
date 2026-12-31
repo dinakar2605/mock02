@@ -1,5 +1,7 @@
 import '../models/application_record.dart';
+import '../models/interview_schedule.dart';
 import '../models/placement_drive.dart';
+import '../models/placement_update.dart';
 import '../models/prep_task.dart';
 import '../models/student_profile.dart';
 
@@ -33,85 +35,97 @@ abstract final class DemoData {
     'Other UG / PG',
   ];
 
-  static const List<PlacementDrive> drives = [
-    PlacementDrive(
-      id: 'd1',
-      company: 'Northstar Digital',
-      role: 'Associate Software Engineer',
-      type: DriveType.campusDrive,
-      streams: ['Engineering', 'Science', 'Computer Applications'],
-      programmes: [
-        'B.Sc. Computer Science',
-        'B.Tech CSE',
-        'BCA',
-        'MCA',
-      ],
-      degreeLevels: [DegreeLevel.ug, DegreeLevel.pg],
-      minCgpa: 7.5,
-      maxBacklogs: 0,
-      requiredSkills: ['Flutter', 'SQL', 'Problem Solving'],
-      location: 'Bengaluru · Hybrid',
-      compensation: '₹6.5 LPA',
-      deadlineLabel: 'Closes in 3 days',
-      driveDateLabel: '12 Jan 2027',
-      description:
-          'Build and ship cross-platform campus products with a supportive engineering team.',
-    ),
-    PlacementDrive(
-      id: 'd2',
-      company: 'Veritas Analytics',
-      role: 'Data & Insights Intern',
-      type: DriveType.internship,
-      streams: ['Science', 'Commerce', 'Engineering'],
-      programmes: ['B.Sc.', 'B.Com', 'B.Tech', 'M.Sc.'],
-      degreeLevels: [DegreeLevel.ug, DegreeLevel.pg],
-      minCgpa: 7.0,
-      maxBacklogs: 1,
-      requiredSkills: ['Excel', 'SQL', 'Statistics'],
-      location: 'Hyderabad · On-site',
-      compensation: '₹25k / month',
-      deadlineLabel: 'Closes in 5 days',
-      driveDateLabel: '16 Jan 2027',
-      description:
-          'Turn campus and market datasets into clear reports and dashboards for decision makers.',
-    ),
-    PlacementDrive(
-      id: 'd3',
-      company: 'Civic Story Studio',
-      role: 'Content & Outreach Associate',
-      type: DriveType.job,
-      streams: ['Arts', 'Education', 'Other UG / PG'],
-      programmes: ['B.A.', 'M.A.', 'B.Ed', 'Journalism'],
-      degreeLevels: [DegreeLevel.ug, DegreeLevel.pg],
-      minCgpa: 6.5,
-      maxBacklogs: 2,
-      requiredSkills: ['Writing', 'Research', 'Communication'],
-      location: 'Remote',
-      compensation: '₹3.8 LPA',
-      deadlineLabel: 'Closes in 8 days',
-      driveDateLabel: '21 Jan 2027',
-      description:
-          'Create accessible stories and community campaigns for public-interest programmes.',
-    ),
-    PlacementDrive(
-      id: 'd4',
-      company: 'Helix BioLabs',
-      role: 'Quality & Lab Analyst',
-      type: DriveType.campusDrive,
-      streams: ['Science', 'Pharmacy'],
-      programmes: ['B.Sc.', 'M.Sc.', 'B.Pharm', 'M.Pharm'],
-      degreeLevels: [DegreeLevel.ug, DegreeLevel.pg],
-      minCgpa: 7.2,
-      maxBacklogs: 0,
-      requiredSkills: ['Lab Practice', 'Documentation', 'Analytical Thinking'],
-      location: 'Pune · On-site',
-      compensation: '₹4.6 LPA',
-      deadlineLabel: 'Closes in 12 days',
-      driveDateLabel: '25 Jan 2027',
-      description:
-          'Support quality assurance and laboratory documentation in a regulated environment.',
-    ),
-  ];
+  static DateTime _dayFromNow(int days, {int hour = 17, int minute = 0}) {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month, now.day + days, hour, minute);
+  }
+
+  /// Dates are relative to today so upcoming drives and deadlines stay fresh.
+  static List<PlacementDrive> get drives => [
+        PlacementDrive(
+          id: 'd1',
+          company: 'Northstar Digital',
+          role: 'Associate Software Engineer',
+          type: DriveType.campusDrive,
+          streams: ['Engineering', 'Science', 'Computer Applications'],
+          programmes: [
+            'B.Sc. Computer Science',
+            'B.Tech CSE',
+            'BCA',
+            'MCA',
+          ],
+          degreeLevels: [DegreeLevel.ug, DegreeLevel.pg],
+          minCgpa: 7.5,
+          maxBacklogs: 0,
+          requiredSkills: ['Flutter', 'SQL', 'Problem Solving'],
+          location: 'Bengaluru · Hybrid',
+          compensation: '₹6.5 LPA',
+          deadlineDate: _dayFromNow(3),
+          driveDate: _dayFromNow(10),
+          description:
+              'Build and ship cross-platform campus products with a supportive engineering team.',
+        ),
+        PlacementDrive(
+          id: 'd2',
+          company: 'Veritas Analytics',
+          role: 'Data & Insights Intern',
+          type: DriveType.internship,
+          streams: ['Science', 'Commerce', 'Engineering'],
+          programmes: ['B.Sc.', 'B.Com', 'B.Tech', 'M.Sc.'],
+          degreeLevels: [DegreeLevel.ug, DegreeLevel.pg],
+          minCgpa: 7.0,
+          maxBacklogs: 1,
+          requiredSkills: ['Excel', 'SQL', 'Statistics'],
+          location: 'Hyderabad · On-site',
+          compensation: '₹25k / month',
+          deadlineDate: _dayFromNow(5),
+          driveDate: _dayFromNow(14),
+          description:
+              'Turn campus and market datasets into clear reports and dashboards for decision makers.',
+        ),
+        PlacementDrive(
+          id: 'd3',
+          company: 'Civic Story Studio',
+          role: 'Content & Outreach Associate',
+          type: DriveType.job,
+          streams: ['Arts', 'Education', 'Other UG / PG'],
+          programmes: ['B.A.', 'M.A.', 'B.Ed', 'Journalism'],
+          degreeLevels: [DegreeLevel.ug, DegreeLevel.pg],
+          minCgpa: 6.5,
+          maxBacklogs: 2,
+          requiredSkills: ['Writing', 'Research', 'Communication'],
+          location: 'Remote',
+          compensation: '₹3.8 LPA',
+          deadlineDate: _dayFromNow(8),
+          driveDate: _dayFromNow(19),
+          description:
+              'Create accessible stories and community campaigns for public-interest programmes.',
+        ),
+        PlacementDrive(
+          id: 'd4',
+          company: 'Helix BioLabs',
+          role: 'Quality & Lab Analyst',
+          type: DriveType.campusDrive,
+          streams: ['Science', 'Pharmacy'],
+          programmes: ['B.Sc.', 'M.Sc.', 'B.Pharm', 'M.Pharm'],
+          degreeLevels: [DegreeLevel.ug, DegreeLevel.pg],
+          minCgpa: 7.2,
+          maxBacklogs: 0,
+          requiredSkills: ['Lab Practice', 'Documentation', 'Analytical Thinking'],
+          location: 'Pune · On-site',
+          compensation: '₹4.6 LPA',
+          deadlineDate: _dayFromNow(12),
+          driveDate: _dayFromNow(24),
+          description:
+              'Support quality assurance and laboratory documentation in a regulated environment.',
+        ),
+      ];
+
+  static List<PlacementDrive> get upcomingDrives {
+    final list = List<PlacementDrive>.from(drives);
+    list.sort((a, b) => a.deadlineDate.compareTo(b.deadlineDate));
+    return list;
+  }
 
   static const List<ApplicationRecord> applications = [
     ApplicationRecord(
@@ -148,6 +162,105 @@ abstract final class DemoData {
     ),
   ];
 
+  static Map<ApplicationStatus, int> get applicationStatusCounts {
+    final counts = <ApplicationStatus, int>{
+      for (final status in ApplicationStatus.values) status: 0,
+    };
+    for (final record in applications) {
+      counts[record.status] = (counts[record.status] ?? 0) + 1;
+    }
+    return counts;
+  }
+
+  static List<InterviewSchedule> get interviews => [
+        InterviewSchedule(
+          id: 'i1',
+          driveId: 'd1',
+          company: 'Northstar Digital',
+          role: 'Associate Software Engineer',
+          round: 'Technical Round 1',
+          startsAt: _dayFromNow(2, hour: 10, minute: 30),
+          mode: InterviewMode.online,
+          location: 'Video link shared on portal',
+          durationMinutes: 60,
+        ),
+        InterviewSchedule(
+          id: 'i2',
+          driveId: 'd2',
+          company: 'Veritas Analytics',
+          role: 'Data & Insights Intern',
+          round: 'Aptitude & Case Discussion',
+          startsAt: _dayFromNow(6, hour: 14, minute: 0),
+          mode: InterviewMode.onCampus,
+          location: 'Seminar Hall B · Placement Cell',
+          durationMinutes: 90,
+        ),
+      ];
+
+  static const List<PlacementUpdate> updates = [
+    PlacementUpdate(
+      id: 'u1',
+      category: UpdateCategory.deadline,
+      title: 'Northstar Digital applications close soon',
+      body: 'Submit before the deadline to be considered for the technical round.',
+      postedLabel: 'Today · 9:30 AM',
+      driveId: 'd1',
+    ),
+    PlacementUpdate(
+      id: 'u2',
+      category: UpdateCategory.result,
+      title: 'Shortlist published for Veritas Analytics',
+      body: 'Check your application status and prepare for the campus case discussion.',
+      postedLabel: 'Yesterday · 4:15 PM',
+      driveId: 'd2',
+    ),
+    PlacementUpdate(
+      id: 'u3',
+      category: UpdateCategory.announcement,
+      title: 'New Arts & Humanities opportunities added',
+      body: 'Content, outreach and community roles are now open across UG and PG streams.',
+      postedLabel: '2 days ago',
+      driveId: 'd3',
+    ),
+    PlacementUpdate(
+      id: 'u4',
+      category: UpdateCategory.preparation,
+      title: 'Interview readiness workshop',
+      body: 'Resume review and mock HR sessions are available in the Prep section.',
+      postedLabel: '3 days ago',
+    ),
+  ];
+
+  /// Combined deadline timeline from drive closures and scheduled interviews.
+  static List<DashboardDeadline> get deadlines {
+    final items = <DashboardDeadline>[];
+    for (final drive in drives) {
+      items.add(
+        DashboardDeadline(
+          id: 'deadline-${drive.id}',
+          title: '${drive.company} · ${drive.role}',
+          subtitle: 'Application deadline',
+          date: drive.deadlineDate,
+          kind: DashboardDeadlineKind.driveDeadline,
+          drive: drive,
+        ),
+      );
+    }
+    for (final interview in interviews) {
+      items.add(
+        DashboardDeadline(
+          id: 'interview-${interview.id}',
+          title: '${interview.company} · ${interview.round}',
+          subtitle: 'Interview schedule',
+          date: interview.startsAt,
+          kind: DashboardDeadlineKind.interview,
+        ),
+      );
+    }
+    items.sort((a, b) => a.date.compareTo(b.date));
+    return items;
+  }
+
   static const List<PrepTask> prepTasks = [
     PrepTask(
       id: 'p1',
@@ -179,4 +292,39 @@ abstract final class DemoData {
       estimatedMinutes: 25,
     ),
   ];
+}
+
+enum DashboardDeadlineKind { driveDeadline, interview }
+
+class DashboardDeadline {
+  const DashboardDeadline({
+    required this.id,
+    required this.title,
+    required this.subtitle,
+    required this.date,
+    required this.kind,
+    this.drive,
+  });
+
+  final String id;
+  final String title;
+  final String subtitle;
+  final DateTime date;
+  final DashboardDeadlineKind kind;
+  final PlacementDrive? drive;
+
+  int daysUntil([DateTime? now]) {
+    final today = now ?? DateTime.now();
+    final a = DateTime(today.year, today.month, today.day);
+    final b = DateTime(date.year, date.month, date.day);
+    return b.difference(a).inDays;
+  }
+
+  String get countdownLabel {
+    final days = daysUntil();
+    if (days < 0) return 'Passed';
+    if (days == 0) return 'Today';
+    if (days == 1) return 'Tomorrow';
+    return 'In $days days';
+  }
 }

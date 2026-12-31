@@ -3,7 +3,7 @@ import 'student_profile.dart';
 enum DriveType { job, internship, campusDrive }
 
 class PlacementDrive {
-  const PlacementDrive({
+  PlacementDrive({
     required this.id,
     required this.company,
     required this.role,
@@ -16,8 +16,8 @@ class PlacementDrive {
     required this.requiredSkills,
     required this.location,
     required this.compensation,
-    required this.deadlineLabel,
-    required this.driveDateLabel,
+    required this.deadlineDate,
+    required this.driveDate,
     required this.description,
   });
 
@@ -33,9 +33,34 @@ class PlacementDrive {
   final List<String> requiredSkills;
   final String location;
   final String compensation;
-  final String deadlineLabel;
-  final String driveDateLabel;
+  final DateTime deadlineDate;
+  final DateTime driveDate;
   final String description;
+
+  int daysUntilDeadline([DateTime? now]) {
+    final today = now ?? DateTime.now();
+    final a = DateTime(today.year, today.month, today.day);
+    final b = DateTime(deadlineDate.year, deadlineDate.month, deadlineDate.day);
+    return b.difference(a).inDays;
+  }
+
+  String get deadlineLabel {
+    final days = daysUntilDeadline();
+    if (days < 0) return 'Closed';
+    if (days == 0) return 'Closes today';
+    if (days == 1) return 'Closes tomorrow';
+    return 'Closes in $days days';
+  }
+
+  String get driveDateLabel => _formatDate(driveDate);
+
+  static String _formatDate(DateTime date) {
+    const months = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    ];
+    return '${date.day} ${months[date.month - 1]} ${date.year}';
+  }
 
   String get typeLabel {
     switch (type) {

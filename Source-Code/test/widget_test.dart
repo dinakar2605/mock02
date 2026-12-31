@@ -13,7 +13,11 @@ void main() {
     expect(find.text('Applications'), findsOneWidget);
     expect(find.text('Prep'), findsOneWidget);
     expect(find.text('Profile'), findsOneWidget);
-    expect(find.text('Recommended for you'), findsOneWidget);
+    expect(find.text('Upcoming placement drives'), findsOneWidget);
+    expect(find.text('Deadlines & schedule'), findsOneWidget);
+    expect(find.text('Application status'), findsOneWidget);
+    expect(find.text('Interview schedules'), findsOneWidget);
+    expect(find.text('Placement updates'), findsOneWidget);
   });
 
   testWidgets('Navigation switches screens', (tester) async {

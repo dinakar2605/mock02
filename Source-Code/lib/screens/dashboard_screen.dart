@@ -7,8 +7,13 @@ import '../models/application_record.dart';
 import '../models/placement_drive.dart';
 import '../theme/app_colors.dart';
 import '../widgets/app_card.dart';
+import '../widgets/application_status_overview.dart';
 import '../widgets/campus_hero_card.dart';
+import '../widgets/deadline_timeline.dart';
+import '../widgets/interview_schedule_card.dart';
 import '../widgets/opportunity_card.dart';
+import '../widgets/placement_updates_feed.dart';
+import '../widgets/responsive_columns.dart';
 import '../widgets/responsive_grid.dart';
 import '../widgets/section_header.dart';
 import '../widgets/stat_tile.dart';
@@ -29,16 +34,19 @@ class DashboardScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final profile = DemoData.profile;
-    final eligibleDrives = DemoData.drives
-        .where((drive) => drive.eligibilityReasons(profile).isEmpty)
-        .toList();
+    final drives = DemoData.upcomingDrives;
+    final eligibleDrives =
+        drives.where((drive) => drive.eligibilityReasons(profile).isEmpty).toList();
+    final interviews = DemoData.interviews;
+    final applications = DemoData.applications;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CampusHeroCard(
           name: profile.name.split(' ').first,
-          programme: '${profile.programme} · ${profile.degreeLevel.name.toUpperCase()}',
+          programme:
+              '${profile.programme} · ${profile.degreeLevel.name.toUpperCase()}',
           completeness: profile.completeness,
           onAction: () => onNavigate(1),
         ),
@@ -52,21 +60,21 @@ class DashboardScreen extends StatelessWidget {
           maxColumns: 4,
           children: [
             StatTile(
-              value: '${DemoData.applications.length}',
+              value: '${applications.length}',
               label: 'Applications',
               icon: AppIcons.applications,
               tone: StatusTone.info,
               onTap: () => onNavigate(2),
             ),
             StatTile(
-              value: '${DemoData.applications.where((a) => a.status == ApplicationStatus.interview).length}',
-              label: 'Interviews',
+              value: '${interviews.length}',
+              label: 'Interviews scheduled',
               icon: AppIcons.calendar,
               tone: StatusTone.warning,
               onTap: () => onNavigate(2),
             ),
             StatTile(
-              value: '${DemoData.applications.where((a) => a.status == ApplicationStatus.shortlisted).length}',
+              value: '${applications.where((a) => a.status == ApplicationStatus.shortlisted).length}',
               label: 'Shortlisted',
               icon: AppIcons.checkFilled,
               tone: StatusTone.success,
@@ -82,32 +90,91 @@ class DashboardScreen extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.xxl),
-        SectionHeader(
-          title: 'Recommended for you',
-          subtitle: 'Matched to ${profile.programme} and your preferences',
-          actionLabel: 'View all',
-          onAction: () => onNavigate(1),
+        ResponsiveColumns(
+          primary: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SectionHeader(
+                title: 'Upcoming placement drives',
+                subtitle: 'Sorted by application deadline · all degree streams',
+                actionLabel: 'View all',
+                onAction: () => onNavigate(1),
+              ),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final columns = AppSpacing.gridColumns(constraints.maxWidth, max: 2);
+                  return GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: columns,
+                      crossAxisSpacing: AppSpacing.md,
+                      mainAxisSpacing: AppSpacing.md,
+                      mainAxisExtent: 232,
+                    ),
+                    itemCount: drives.take(4).length,
+                    itemBuilder: (context, index) {
+                      final drive = drives[index];
+                      return OpportunityCard(
+                        drive: drive,
+                        eligible: drive.eligibilityReasons(profile).isEmpty,
+                        onTap: () => onOpenDrive(drive),
+                      );
+                    },
+                  );
+                },
+              ),
+              const SizedBox(height: AppSpacing.xxl),
+              SectionHeader(
+                title: 'Interview schedules',
+                subtitle: 'Confirmed rounds and preparation links',
+              ),
+              ResponsiveGrid(
+                itemExtent: 252,
+                maxColumns: 2,
+                children: [
+                  for (final interview in interviews)
+                    InterviewScheduleCard(
+                      interview: interview,
+                      onPrepare: () => onNavigate(3),
+                    ),
+                ],
+              ),
+            ],
+          ),
+          sidebar: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SectionHeader(
+                title: 'Deadlines & schedule',
+                subtitle: 'Closest dates first',
+              ),
+              DeadlineTimeline(
+                deadlines: DemoData.deadlines,
+                onSelectDrive: onOpenDrive,
+              ),
+              const SizedBox(height: AppSpacing.xxl),
+              SectionHeader(
+                title: 'Placement updates',
+                subtitle: 'Latest notices from the placement cell',
+              ),
+              PlacementUpdatesFeed(
+                updates: DemoData.updates,
+                onSelectDrive: onOpenDrive,
+              ),
+            ],
+          ),
         ),
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final columns = AppSpacing.gridColumns(constraints.maxWidth, max: 2);
-            return GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: columns,
-                crossAxisSpacing: AppSpacing.md,
-                mainAxisSpacing: AppSpacing.md,
-                mainAxisExtent: 232,
-              ),
-              itemCount: eligibleDrives.take(2).length,
-              itemBuilder: (context, index) => OpportunityCard(
-                drive: eligibleDrives[index],
-                eligible: true,
-                onTap: () => onOpenDrive(eligibleDrives[index]),
-              ),
-            );
-          },
+        const SizedBox(height: AppSpacing.xxl),
+        SectionHeader(
+          title: 'Application status',
+          subtitle: 'Where you stand across every drive',
+          actionLabel: 'Open tracker',
+          onAction: () => onNavigate(2),
+        ),
+        ApplicationStatusOverview(
+          applications: applications,
+          onViewAll: () => onNavigate(2),
         ),
         const SizedBox(height: AppSpacing.xxl),
         SectionHeader(
@@ -132,7 +199,8 @@ class DashboardScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Interview preparation', style: theme.textTheme.titleMedium),
+                        Text('Interview preparation',
+                            style: theme.textTheme.titleMedium),
                         const SizedBox(height: AppSpacing.xxs),
                         Text(
                           '${DemoData.prepTasks.where((t) => t.completed).length} of ${DemoData.prepTasks.length} tasks completed',
@@ -159,7 +227,8 @@ class DashboardScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Student profile', style: theme.textTheme.titleMedium),
+                        Text('Student profile',
+                            style: theme.textTheme.titleMedium),
                         const SizedBox(height: AppSpacing.xxs),
                         Text(
                           '${profile.completeness}% complete · ${profile.skills.length} skills listed',
