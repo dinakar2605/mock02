@@ -25,16 +25,29 @@ class DashboardScreen extends StatelessWidget {
     super.key,
     required this.onNavigate,
     required this.onOpenDrive,
+    this.onShowDriveDetails,
+    this.savedDriveIds,
+    this.onToggleSave,
   });
 
   final ValueChanged<int> onNavigate;
   final ValueChanged<PlacementDrive> onOpenDrive;
+  final ValueChanged<PlacementDrive>? onShowDriveDetails;
+  final Set<String>? savedDriveIds;
+  final ValueChanged<PlacementDrive>? onToggleSave;
 
   void _showDriveDetails(BuildContext context, PlacementDrive drive) {
+    if (onShowDriveDetails != null) {
+      onShowDriveDetails!(drive);
+      return;
+    }
+    final saved = savedDriveIds?.contains(drive.id) ?? false;
     PlacementDetailSheet.show(
       context: context,
       drive: drive,
       profile: DemoData.profile,
+      isSaved: saved,
+      onToggleSave: onToggleSave == null ? null : () => onToggleSave!(drive),
       onCheckEligibility: () => onOpenDrive(drive),
     );
   }
@@ -56,7 +69,7 @@ class DashboardScreen extends StatelessWidget {
         CampusHeroCard(
           name: profile.name.split(' ').first,
           programme:
-              '${profile.programme} Â· ${profile.degreeLevel.name.toUpperCase()}',
+              '${profile.programme} · ${profile.degreeLevel.name.toUpperCase()}',
           completeness: profile.completeness,
           onAction: () => onNavigate(2),
         ),
@@ -106,7 +119,7 @@ class DashboardScreen extends StatelessWidget {
             children: [
               SectionHeader(
                 title: 'Upcoming placement drives',
-                subtitle: 'Sorted by application deadline Â· all degree streams',
+                subtitle: 'Sorted by application deadline · all degree streams',
                 actionLabel: 'View all',
                 onAction: () => onNavigate(2),
               ),
@@ -125,9 +138,14 @@ class DashboardScreen extends StatelessWidget {
                     itemCount: drives.take(4).length,
                     itemBuilder: (context, index) {
                       final drive = drives[index];
+                      final saved = savedDriveIds?.contains(drive.id) ?? false;
                       return OpportunityCard(
                         drive: drive,
                         eligible: drive.eligibilityReasons(profile).isEmpty,
+                        bookmarked: saved,
+                        onBookmark: onToggleSave == null
+                            ? null
+                            : () => onToggleSave!(drive),
                         onTap: () => _showDriveDetails(context, drive),
                       );
                     },
@@ -241,7 +259,7 @@ class DashboardScreen extends StatelessWidget {
                             style: theme.textTheme.titleMedium),
                         const SizedBox(height: AppSpacing.xxs),
                         Text(
-                          '${profile.completeness}% complete Â· ${profile.skills.length} skills listed',
+                          '${profile.completeness}% complete · ${profile.skills.length} skills listed',
                           style: theme.textTheme.bodySmall,
                         ),
                       ],
@@ -256,7 +274,7 @@ class DashboardScreen extends StatelessWidget {
         const SizedBox(height: AppSpacing.xxl),
         SectionHeader(
           title: 'All-degree coverage',
-          subtitle: 'Engineering Â· Arts Â· Science Â· Commerce Â· Management Â· UG & PG',
+          subtitle: 'Engineering · Arts · Science · Commerce · Management · UG & PG',
         ),
         Wrap(
           spacing: AppSpacing.xs,

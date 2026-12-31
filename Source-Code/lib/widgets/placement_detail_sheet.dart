@@ -14,6 +14,8 @@ class PlacementDetailSheet {
     required PlacementDrive drive,
     required StudentProfile profile,
     required VoidCallback onCheckEligibility,
+    bool isSaved = false,
+    VoidCallback? onToggleSave,
   }) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
@@ -81,6 +83,16 @@ class PlacementDetailSheet {
                     ],
                   ),
                 ),
+                if (onToggleSave != null)
+                  IconButton(
+                    onPressed: onToggleSave,
+                    tooltip: isSaved ? 'Remove bookmark' : 'Save drive',
+                    visualDensity: VisualDensity.compact,
+                    icon: Icon(
+                      isSaved ? AppIcons.bookmarked : AppIcons.bookmark,
+                      color: isSaved ? scheme.primary : scheme.onSurfaceVariant,
+                    ),
+                  ),
               ],
             ),
             const SizedBox(height: AppSpacing.md),

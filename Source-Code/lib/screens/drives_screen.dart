@@ -10,9 +10,18 @@ import '../widgets/placement_detail_sheet.dart';
 import '../widgets/section_header.dart';
 
 class DrivesScreen extends StatefulWidget {
-  const DrivesScreen({super.key, required this.onOpenDrive});
+  const DrivesScreen({
+    super.key,
+    required this.onOpenDrive,
+    this.onShowDriveDetails,
+    this.savedDriveIds,
+    this.onToggleSave,
+  });
 
   final ValueChanged<PlacementDrive> onOpenDrive;
+  final ValueChanged<PlacementDrive>? onShowDriveDetails;
+  final Set<String>? savedDriveIds;
+  final ValueChanged<PlacementDrive>? onToggleSave;
 
   @override
   State<DrivesScreen> createState() => _DrivesScreenState();
@@ -124,15 +133,30 @@ class _DrivesScreenState extends State<DrivesScreen> {
                 itemCount: matching.length,
                 itemBuilder: (context, index) {
                   final drive = matching[index];
+                  final saved = widget.savedDriveIds?.contains(drive.id) ?? false;
                   return OpportunityCard(
                     drive: drive,
                     eligible: drive.eligibilityReasons(profile).isEmpty,
-                    onTap: () => PlacementDetailSheet.show(
-                      context: context,
-                      drive: drive,
-                      profile: profile,
-                      onCheckEligibility: () => widget.onOpenDrive(drive),
-                    ),
+                    bookmarked: saved,
+                    onBookmark: widget.onToggleSave == null
+                        ? null
+                        : () => widget.onToggleSave!(drive),
+                    onTap: () {
+                      if (widget.onShowDriveDetails != null) {
+                        widget.onShowDriveDetails!(drive);
+                        return;
+                      }
+                      PlacementDetailSheet.show(
+                        context: context,
+                        drive: drive,
+                        profile: profile,
+                        isSaved: saved,
+                        onToggleSave: widget.onToggleSave == null
+                            ? null
+                            : () => widget.onToggleSave!(drive),
+                        onCheckEligibility: () => widget.onOpenDrive(drive),
+                      );
+                    },
                   );
                 },
               );
