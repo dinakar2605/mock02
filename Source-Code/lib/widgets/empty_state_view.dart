@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/app_spacing.dart';
 import 'app_card.dart';
@@ -47,7 +47,14 @@ class EmptyStateView extends StatelessWidget {
           ),
           if (actionLabel != null && onAction != null) ...[
             const SizedBox(height: AppSpacing.lg),
-            FilledTonalButton(onPressed: onAction, child: Text(actionLabel!)),
+            FilledButton.tonal(
+              onPressed: onAction,
+              style: FilledButton.styleFrom(
+                backgroundColor: scheme.secondaryContainer,
+                foregroundColor: scheme.onSecondaryContainer,
+              ),
+              child: Text(actionLabel!),
+            ),
           ],
         ],
       ),

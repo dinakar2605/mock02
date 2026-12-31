@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/app_spacing.dart';
 
@@ -24,29 +24,24 @@ class AppCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final card = Container(
-      padding: padding,
-      decoration: BoxDecoration(
-        color: backgroundColor ?? scheme.surfaceContainerLowest,
+    final content = Padding(padding: padding, child: child);
+
+    return Material(
+      color: backgroundColor ?? scheme.surfaceContainerLowest,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(radius),
-        border: Border.all(
+        side: BorderSide(
           color: borderColor ?? scheme.outlineVariant.withValues(alpha: 0.7),
           width: 1,
         ),
       ),
-      child: child,
-    );
-
-    if (onTap == null) return card;
-
-    return Material(
-      color: Colors.transparent,
-      borderRadius: BorderRadius.circular(radius),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(radius),
-        child: card,
-      ),
+      child: onTap == null
+          ? content
+          : InkWell(
+              onTap: onTap,
+              borderRadius: BorderRadius.circular(radius),
+              child: content,
+            ),
     );
   }
 }

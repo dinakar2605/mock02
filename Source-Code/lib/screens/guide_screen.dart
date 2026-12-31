@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/app_icons.dart';
 import '../core/app_spacing.dart';
@@ -53,13 +53,17 @@ class _GuideScreenState extends State<GuideScreen> {
                 children: [
                   Icon(AppIcons.sparkle, color: scheme.onSecondaryContainer),
                   const SizedBox(width: AppSpacing.sm),
-                  Text(
-                    'Readiness progress',
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: scheme.onSecondaryContainer,
+                  Flexible(
+                    child: Text(
+                      'Readiness progress',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: scheme.onSecondaryContainer,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  const Spacer(),
+                  const SizedBox(width: AppSpacing.xs),
                   Text(
                     '$_completed / ${_tasks.length} done',
                     style: theme.textTheme.labelLarge?.copyWith(
@@ -94,7 +98,7 @@ class _GuideScreenState extends State<GuideScreen> {
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: _filters.length,
-            separatorBuilder: (_, __) => const SizedBox(width: AppSpacing.xs),
+            separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.xs),
             itemBuilder: (context, index) {
               final filter = _filters[index];
               final selected = (filter == 'All' && _category == null) ||
@@ -116,7 +120,7 @@ class _GuideScreenState extends State<GuideScreen> {
         ),
         const SizedBox(height: AppSpacing.lg),
         ResponsiveGrid(
-          itemExtent: 148,
+          itemExtent: 204,
           maxColumns: 2,
           children: [
             for (final task in visibleTasks)
@@ -184,7 +188,7 @@ class _GuideScreenState extends State<GuideScreen> {
           subtitle: 'Practical habits that work across every degree stream',
         ),
         ResponsiveGrid(
-          itemExtent: 118,
+          itemExtent: 140,
           maxColumns: 3,
           children: [
             _TipCard(

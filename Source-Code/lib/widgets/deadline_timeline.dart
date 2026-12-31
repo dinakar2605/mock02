@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/app_icons.dart';
 import '../core/app_spacing.dart';
@@ -114,7 +114,14 @@ class _DeadlineRow extends StatelessWidget {
                       children: [
                         Icon(icon, size: 13, color: theme.colorScheme.onSurfaceVariant),
                         const SizedBox(width: AppSpacing.xxs),
-                        Text(item.subtitle, style: theme.textTheme.bodySmall),
+                        Flexible(
+                          child: Text(
+                            item.subtitle,
+                            style: theme.textTheme.bodySmall,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
                       ],
                     ),
                   ],

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/app_icons.dart';
 import '../core/app_spacing.dart';
@@ -6,6 +6,7 @@ import '../core/demo_data.dart';
 import '../models/placement_drive.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/opportunity_card.dart';
+import '../widgets/placement_detail_sheet.dart';
 import '../widgets/section_header.dart';
 
 class DrivesScreen extends StatefulWidget {
@@ -79,7 +80,7 @@ class _DrivesScreenState extends State<DrivesScreen> {
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: _filters.length,
-            separatorBuilder: (_, __) => const SizedBox(width: AppSpacing.xs),
+            separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.xs),
             itemBuilder: (context, index) {
               final filter = _filters[index];
               final selected = _filter == filter;
@@ -118,7 +119,7 @@ class _DrivesScreenState extends State<DrivesScreen> {
                   crossAxisCount: columns,
                   crossAxisSpacing: AppSpacing.md,
                   mainAxisSpacing: AppSpacing.md,
-                  mainAxisExtent: 232,
+                  mainAxisExtent: 420,
                 ),
                 itemCount: matching.length,
                 itemBuilder: (context, index) {
@@ -126,7 +127,12 @@ class _DrivesScreenState extends State<DrivesScreen> {
                   return OpportunityCard(
                     drive: drive,
                     eligible: drive.eligibilityReasons(profile).isEmpty,
-                    onTap: () => widget.onOpenDrive(drive),
+                    onTap: () => PlacementDetailSheet.show(
+                      context: context,
+                      drive: drive,
+                      profile: profile,
+                      onCheckEligibility: () => widget.onOpenDrive(drive),
+                    ),
                   );
                 },
               );

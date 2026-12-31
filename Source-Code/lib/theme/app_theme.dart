@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
 import 'app_typography.dart';
@@ -6,8 +6,8 @@ import '../core/app_spacing.dart';
 
 /// Single source of truth for CampusPlace Material 3 theming.
 abstract final class AppTheme {
-  static ThemeData light => _build(Brightness.light);
-  static ThemeData dark => _build(Brightness.dark);
+  static ThemeData get light => _build(Brightness.light);
+  static ThemeData get dark => _build(Brightness.dark);
 
   static ThemeData _build(Brightness brightness) {
     final scheme = AppColors.scheme(brightness);
@@ -90,20 +90,6 @@ abstract final class AppTheme {
         style: FilledButton.styleFrom(
           backgroundColor: scheme.primary,
           foregroundColor: scheme.onPrimary,
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.lg,
-            vertical: AppSpacing.md,
-          ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-          ),
-          textStyle: AppTypography.theme(scheme).labelLarge,
-        ),
-      ),
-      filledTonalButtonTheme: FilledTonalButtonThemeData(
-        style: FilledTonalButton.styleFrom(
-          backgroundColor: scheme.secondaryContainer,
-          foregroundColor: scheme.onSecondaryContainer,
           padding: const EdgeInsets.symmetric(
             horizontal: AppSpacing.lg,
             vertical: AppSpacing.md,

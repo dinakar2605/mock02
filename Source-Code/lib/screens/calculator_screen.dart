@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/app_icons.dart';
 import '../core/app_spacing.dart';
 import '../core/demo_data.dart';
 import '../models/placement_drive.dart';
+import '../models/student_profile.dart';
 import '../theme/app_colors.dart';
 import '../widgets/app_card.dart';
 import '../widgets/section_header.dart';

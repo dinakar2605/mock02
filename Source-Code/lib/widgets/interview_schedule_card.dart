@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/app_icons.dart';
 import '../core/app_spacing.dart';
@@ -76,29 +76,34 @@ class InterviewScheduleCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           const Divider(height: 1),
           const SizedBox(height: AppSpacing.sm),
-          Wrap(
-            spacing: AppSpacing.lg,
-            runSpacing: AppSpacing.xs,
-            crossAxisAlignment: WrapCrossAlignment.center,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _Meta(
                 icon: AppIcons.schedule,
                 label: '${interview.dateLabel} · ${interview.timeLabel}',
               ),
+              const SizedBox(height: AppSpacing.xs),
               _Meta(
                 icon: AppIcons.calendar,
                 label: '${interview.modeLabel} · ${interview.durationMinutes} min',
               ),
+              const SizedBox(height: AppSpacing.xs),
+              _Meta(icon: AppIcons.location, label: interview.location),
             ],
           ),
-          const SizedBox(height: AppSpacing.xs),
-          _Meta(icon: AppIcons.location, label: interview.location),
           if (onPrepare != null) ...[
             const SizedBox(height: AppSpacing.md),
             Align(
               alignment: Alignment.centerRight,
-              child: FilledTonalButton.icon(
+              child: FilledButton.tonalIcon(
                 onPressed: onPrepare,
+                style: FilledButton.styleFrom(
+                  backgroundColor:
+                      Theme.of(context).colorScheme.secondaryContainer,
+                  foregroundColor:
+                      Theme.of(context).colorScheme.onSecondaryContainer,
+                ),
                 icon: const Icon(AppIcons.prep, size: 18),
                 label: const Text('Prepare for interview'),
               ),
@@ -120,15 +125,17 @@ class _Meta extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Row(
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Icon(icon, size: 14, color: scheme.onSurfaceVariant),
         const SizedBox(width: AppSpacing.xs),
-        Text(
-          label,
-          style: Theme.of(context).textTheme.bodySmall,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+        Expanded(
+          child: Text(
+            label,
+            style: Theme.of(context).textTheme.bodySmall,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
       ],
     );

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/app_destinations.dart';
 import '../core/app_icons.dart';
@@ -42,6 +42,8 @@ class _AppShellState extends State<AppShell> {
     initialPage: widget.selectedIndex.clamp(0, widget.pages.length - 1),
   );
 
+  int _compactSelection = 0;
+
   @override
   void dispose() {
     _pageController.dispose();
@@ -71,6 +73,9 @@ class _AppShellState extends State<AppShell> {
 
   void _select(int index) {
     final target = index.clamp(0, widget.pages.length - 1);
+    if (target < primaryDestinationCount) {
+      _compactSelection = target;
+    }
     widget.onDestinationSelected(target);
     _animateTo(target);
   }
@@ -85,9 +90,10 @@ class _AppShellState extends State<AppShell> {
 
     final compactNav = compact
         ? NavigationBar(
-            selectedIndex: widget.selectedIndex < primaryDestinationCount
-                ? widget.selectedIndex
-                : -1,
+            selectedIndex: _compactSelection.clamp(
+              0,
+              primaryDestinationCount - 1,
+            ),
             onDestinationSelected: _select,
             destinations: [
               for (final destination in widget.destinations.take(primaryDestinationCount))

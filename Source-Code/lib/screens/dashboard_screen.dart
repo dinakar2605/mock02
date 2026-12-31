@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/app_icons.dart';
 import '../core/app_spacing.dart';
@@ -12,6 +12,7 @@ import '../widgets/campus_hero_card.dart';
 import '../widgets/deadline_timeline.dart';
 import '../widgets/interview_schedule_card.dart';
 import '../widgets/opportunity_card.dart';
+import '../widgets/placement_detail_sheet.dart';
 import '../widgets/placement_updates_feed.dart';
 import '../widgets/responsive_columns.dart';
 import '../widgets/responsive_grid.dart';
@@ -28,6 +29,15 @@ class DashboardScreen extends StatelessWidget {
 
   final ValueChanged<int> onNavigate;
   final ValueChanged<PlacementDrive> onOpenDrive;
+
+  void _showDriveDetails(BuildContext context, PlacementDrive drive) {
+    PlacementDetailSheet.show(
+      context: context,
+      drive: drive,
+      profile: DemoData.profile,
+      onCheckEligibility: () => onOpenDrive(drive),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +66,7 @@ class DashboardScreen extends StatelessWidget {
           subtitle: 'Your placement activity in one view',
         ),
         ResponsiveGrid(
-          itemExtent: 142,
+          itemExtent: 176,
           maxColumns: 4,
           children: [
             StatTile(
@@ -110,7 +120,7 @@ class DashboardScreen extends StatelessWidget {
                       crossAxisCount: columns,
                       crossAxisSpacing: AppSpacing.md,
                       mainAxisSpacing: AppSpacing.md,
-                      mainAxisExtent: 232,
+                      mainAxisExtent: 420,
                     ),
                     itemCount: drives.take(4).length,
                     itemBuilder: (context, index) {
@@ -118,7 +128,7 @@ class DashboardScreen extends StatelessWidget {
                       return OpportunityCard(
                         drive: drive,
                         eligible: drive.eligibilityReasons(profile).isEmpty,
-                        onTap: () => onOpenDrive(drive),
+                        onTap: () => _showDriveDetails(context, drive),
                       );
                     },
                   );
@@ -130,7 +140,7 @@ class DashboardScreen extends StatelessWidget {
                 subtitle: 'Confirmed rounds and preparation links',
               ),
               ResponsiveGrid(
-                itemExtent: 252,
+                itemExtent: 376,
                 maxColumns: 2,
                 children: [
                   for (final interview in interviews)
@@ -151,7 +161,7 @@ class DashboardScreen extends StatelessWidget {
               ),
               DeadlineTimeline(
                 deadlines: DemoData.deadlines,
-                onSelectDrive: onOpenDrive,
+                onSelectDrive: (drive) => _showDriveDetails(context, drive),
               ),
               const SizedBox(height: AppSpacing.xxl),
               SectionHeader(
@@ -160,7 +170,7 @@ class DashboardScreen extends StatelessWidget {
               ),
               PlacementUpdatesFeed(
                 updates: DemoData.updates,
-                onSelectDrive: onOpenDrive,
+                onSelectDrive: (drive) => _showDriveDetails(context, drive),
               ),
             ],
           ),
@@ -182,7 +192,7 @@ class DashboardScreen extends StatelessWidget {
           subtitle: 'Stay prepared and keep your profile current',
         ),
         ResponsiveGrid(
-          itemExtent: 136,
+          itemExtent: 152,
           maxColumns: 2,
           children: [
             AppCard(

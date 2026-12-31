@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/app_icons.dart';
 import '../core/app_spacing.dart';
 import '../core/demo_data.dart';
+import '../models/student_profile.dart';
 import '../theme/app_colors.dart';
 import '../widgets/app_card.dart';
 import '../widgets/responsive_grid.dart';
@@ -154,7 +155,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           subtitle: 'Shared with placement criteria checks',
         ),
         ResponsiveGrid(
-          itemExtent: 112,
+          itemExtent: 128,
           maxColumns: 4,
           children: [
             _DetailTile(
@@ -185,7 +186,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           subtitle: 'Used to recommend relevant drives',
         ),
         ResponsiveGrid(
-          itemExtent: 140,
+          itemExtent: 168,
           maxColumns: 2,
           children: [
             AppCard(

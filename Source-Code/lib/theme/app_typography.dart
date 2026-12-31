@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Consistent CampusPlace type scale built on Material 3 roles.
 abstract final class AppTypography {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Centralised icon set so navigation, status and actions stay consistent.
 abstract final class AppIcons {

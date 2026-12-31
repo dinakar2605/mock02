@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/app_icons.dart';
 import '../core/app_spacing.dart';
@@ -51,15 +51,22 @@ class PlacementUpdatesFeed extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: AppSpacing.xs),
-                      StatusBadge(
-                        label: updates[i].categoryLabel,
-                        tone: updates[i].tone,
-                        compact: true,
+                      Flexible(
+                        child: StatusBadge(
+                          label: updates[i].categoryLabel,
+                          tone: updates[i].tone,
+                          compact: true,
+                        ),
                       ),
                       const Spacer(),
-                      Text(
-                        updates[i].postedLabel,
-                        style: theme.textTheme.labelSmall,
+                      Flexible(
+                        child: Text(
+                          updates[i].postedLabel,
+                          style: theme.textTheme.labelSmall,
+                          textAlign: TextAlign.right,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                     ],
                   ),

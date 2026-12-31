@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/app_spacing.dart';
 import '../theme/app_colors.dart';
@@ -44,7 +44,14 @@ class StatusBadge extends StatelessWidget {
             Icon(icon, size: compact ? 13 : 15, color: foreground),
             const SizedBox(width: AppSpacing.xxs),
           ],
-          Text(label, style: style),
+          Flexible(
+            child: Text(
+              label,
+              style: style,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
         ],
       ),
     );

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/app_icons.dart';
 import '../core/app_spacing.dart';
@@ -84,7 +84,7 @@ class _CompaniesScreenState extends State<CompaniesScreen> {
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: _streamFilters.length,
-            separatorBuilder: (_, __) => const SizedBox(width: AppSpacing.xs),
+            separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.xs),
             itemBuilder: (context, index) {
               final filter = _streamFilters[index];
               return FilterChip(
@@ -113,7 +113,7 @@ class _CompaniesScreenState extends State<CompaniesScreen> {
           )
         else
           ResponsiveGrid(
-            itemExtent: 226,
+            itemExtent: 288,
             maxColumns: 2,
             children: [
               for (final company in companies)

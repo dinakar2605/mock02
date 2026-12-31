@@ -52,6 +52,8 @@ class PlacementDrive {
     return 'Closes in $days days';
   }
 
+  String get deadlineDisplay => _formatDate(deadlineDate);
+
   String get driveDateLabel => _formatDate(driveDate);
 
   static String _formatDate(DateTime date) {
@@ -76,6 +78,13 @@ class PlacementDrive {
   String get eligibilitySummary {
     final programmesLabel = programmes.isEmpty ? 'All programmes' : programmes.join(', ');
     return '$programmesLabel · Min $minCgpa CGPA';
+  }
+
+  /// Concise eligibility line used on placement cards.
+  String get eligibilityDetail {
+    final levels = degreeLevels.map(_levelLabel).join(' / ');
+    final programmesLabel = programmes.isEmpty ? 'All programmes' : programmes.join(', ');
+    return '$levels · $programmesLabel · Min $minCgpa CGPA · Max $maxBacklogs backlogs';
   }
 
   /// Presentational eligibility check used by the UI shell demo.
