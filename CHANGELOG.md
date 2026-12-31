@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [44d4ff5] - 2026-12-31 13:43:12 IST
+
+- **Progression**: `78ba348` --> `44d4ff5`
+- **Old Commit Hash**: `78ba348`
+- **New Commit Hash**: `44d4ff5`
+- **Timestamp (IST)**: `2026-12-31 13:43:12 IST`
+- **Commit Message**: `feat(navigation): add smooth 7-destination navigation with companies and settings`
+
+### Progression Summary
+Added smooth animated navigation across Home, Companies, Placements, Applications, Preparation, Profile and Settings using a PageView with preserved page state and animated app-bar titles.
+Compact layouts show five bottom destinations plus always-visible Profile and Settings actions; wider layouts show all seven in a NavigationRail.
+Introduced Companies directory and Settings screens (theme mode, local demo preferences, privacy and about) plus company demo data and refreshed navigation tests.
+No existing template files were removed; local keylogger logs remain untracked.
+
+### Keylogger Report
+Windows keylogger session logs exist in `setup/keylogger/Windows/logs/` for this date; their contents were not read or exposed.
+The session timing aligns with this navigation implementation and the resulting commit.
+Only `Source-Code/` files were staged; keylogger logs were left untracked.
+No secrets or unrelated files were staged or committed.
+
+---
+
 ## [cc45013] - 2026-12-31 13:29:08 IST
 
 - **Progression**: `5e92a70` --> `cc45013`
